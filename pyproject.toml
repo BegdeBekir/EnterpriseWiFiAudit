@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "enterprisewifiaudit"
+version = "1.0.0"
+description = "Audit WPA2/WPA3-Enterprise from the air: user names leaked as outer identities, weak EAP methods, the RADIUS server certificate and its TLS version — passively from client logins, or actively with --probe, which fetches the certificate and lists accepted EAP methods without ever sending a real password."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "BegdeBekir"}]
+keywords = ["pentest", "security", "network", "wifi", "wireless", "802.11", "wpa2", "wpa3", "monitor-mode", "pcap", "802.1x", "eap", "peap", "radius", "wpa2-enterprise", "eap-tls"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "Topic :: Security",
+    "Topic :: System :: Networking",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://github.com/BegdeBekir/EnterpriseWiFiAudit"
+Issues = "https://github.com/BegdeBekir/EnterpriseWiFiAudit/issues"
+
+[project.scripts]
+enterprisewifiaudit = "enterprisewifiaudit.cli:main"
+
+[tool.setuptools]
+packages = ["enterprisewifiaudit"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
