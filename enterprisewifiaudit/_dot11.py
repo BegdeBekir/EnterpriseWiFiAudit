@@ -333,11 +333,15 @@ def wps_methods(m: int) -> list[str]:
 PIN_METHODS = {"Label", "Display", "Keypad", "Virtual Display PIN", "Physical Display PIN"}
 
 
+ACCESS_NETWORK = {0: "private", 1: "private with guest access", 2: "chargeable public", 3: "free public", 4: "personal device",
+                  5: "emergency services only", 14: "test", 15: "wildcard"}
+
+
 def parse_ies(b: bytes) -> dict:
     """Everything a BSS announces, from a beacon / probe response / association request body."""
     ie: dict = {"ssid": None, "rates": [], "channel": 0, "country": "", "rsn": None, "wpa": None, "rsnx": 0, "wps": None,
                 "ht": False, "vht": False, "he": False, "eht": False, "width": 20, "ft": False, "rm": False, "btm": False,
-                "interworking": False, "hs20": False, "owe_transition": None, "p2p": False, "vendors": [], "wmm": False,
+                "interworking": False, "hs20": False, "passpoint": None, "access_network": None, "roaming_oi": [], "owe_transition": None, "p2p": False, "vendors": [], "wmm": False,
                 "bss_load": None, "mesh": False, "multi_link": False, "six_ghz": False}
     for eid, v in elements(b):
         if eid == 0 and ie["ssid"] is None:
@@ -367,6 +371,16 @@ def parse_ies(b: bytes) -> dict:
             ie["rm"] = True
         elif eid == 107:
             ie["interworking"] = True
+            if v:
+                ie["access_network"] = {"type": ACCESS_NETWORK.get(v[0] & 0x0F, "type %d" % (v[0] & 0x0F)), "internet": bool(v[0] & 0x10)}
+        elif eid == 111 and len(v) >= 2:
+            n1, n2 = v[1] & 0x0F, v[1] >> 4
+            ois, p = [], 2
+            for n in (n1, n2):
+                if n and p + n <= len(v):
+                    ois.append(v[p:p + n].hex())
+                    p += n
+            ie["roaming_oi"] = ois
         elif eid == 113 or eid == 114:
             ie["mesh"] = True
         elif eid == 127 and len(v) >= 3:
@@ -414,6 +428,8 @@ def parse_ies(b: bytes) -> dict:
                 ie["p2p"] = True
             elif oui == b"\x50\x6f\x9a" and t == 16:
                 ie["hs20"] = True
+                conf = v[4] if len(v) >= 5 else 0
+                ie["passpoint"] = {"release": (conf >> 4) + 1, "dgaf_disabled": bool(conf & 0x01)}
             elif oui in VENDOR_IE and VENDOR_IE[oui] not in ie["vendors"]:
                 ie["vendors"].append(VENDOR_IE[oui])
     return ie
