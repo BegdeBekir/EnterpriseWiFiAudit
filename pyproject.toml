@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
 authors = [{name = "BegdeBekir"}]
-keywords = ["pentest", "security", "network", "wifi", "wireless", "802.11", "wpa2", "wpa3", "monitor-mode", "pcap", "802.1x", "eap", "peap", "radius", "wpa2-enterprise", "eap-tls"]
+keywords = ["pentest", "security", "network", "wifi", "wireless", "ieee80211", "wpa2", "wpa3", "monitor-mode", "pcap", "802.1x", "eap", "peap", "radius", "wpa2-enterprise", "eap-tls"]
 classifiers = [
     "Programming Language :: Python :: 3",
     "License :: OSI Approved :: MIT License",
