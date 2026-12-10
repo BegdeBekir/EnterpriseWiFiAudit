@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1027" height="240" viewBox="0 0 1027 240" role="img" aria-label="enterprisewifiaudit — virtual radio lab capture (mac80211_hwsim)">
+<rect width="1027" height="240" rx="10" fill="#0d1117"/>
+<rect width="1027" height="30" rx="10" fill="#161b22"/><rect y="20" width="1027" height="10" fill="#161b22"/>
+<circle cx="18" cy="15" r="6" fill="#ff5f57"/><circle cx="38" cy="15" r="6" fill="#febc2e"/><circle cx="58" cy="15" r="6" fill="#28c840"/>
+<text x="513" y="19" text-anchor="middle" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12">enterprisewifiaudit — virtual radio lab capture (mac80211_hwsim)</text>
+<g font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" xml:space="preserve" style="white-space:pre">
+<text x="20" y="62"><tspan fill="#3fb950" font-weight="bold">$ </tspan><tspan fill="#e6edf3">enterprisewifiaudit --pcap wifi_lab.pcap</tspan></text>
+<text x="20" y="89"><tspan fill="#79c0ff" font-weight="bold">SSID      BSSID              CLIENT             OUTER IDENTITY   EAP METHODS  TLS      RADIUS CERTIFICATE  RESULT</tspan></text>
+<text x="20" y="107"><tspan fill="#484f58">--------  -----------------  -----------------  ---------------  -----------  -------  ------------------  -------</tspan></text>
+<text x="20" y="125"><tspan fill="#c9d1d9">CORP-EAP  02:00:00:00:91:00  02:00:00:00:97:00  a***e@lab.local  PEAP         TLS 1.2  radius.lab.local    success</tspan></text>
+<text x="20" y="161"><tspan fill="#79c0ff" font-weight="bold">SEVERITY  TARGET                                   FINDING</tspan></text>
+<text x="20" y="179"><tspan fill="#484f58">--------  ---------------------------------------  --------------------------------------------------------------------------</tspan></text>
+<text x="20" y="197"><tspan fill="#f5d547" font-weight="bold">MEDIUM</tspan><tspan fill="#c9d1d9">    CORP-EAP (02:00:00:00:91:00)             Client 02:00:00:00:97:00 sends its identity in clear text: a***e@lab.local</tspan></text>
+<text x="20" y="215"><tspan fill="#f5d547" font-weight="bold">MEDIUM</tspan><tspan fill="#c9d1d9">    RADIUS via CORP-EAP (02:00:00:00:91:00)  RADIUS certificate is self-signed (CN=radius.lab.local, O=Lab RADIUS)</tspan></text>
+</g>
+</svg>

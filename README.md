@@ -4,6 +4,10 @@
 
 **Audit WPA2/WPA3-Enterprise from the air: user names leaked as outer identities, weak EAP methods, the RADIUS server certificate and its TLS version — passively from client logins, or actively with --probe, which fetches the certificate and lists accepted EAP methods without ever sending a real password.**
 
+![EnterpriseWiFiAudit — a real run](docs/demo.svg)
+
+<sub>A real run, recorded for this README — where it ran is in the window title and under [Tested against](#tested-against).</sub>
+
 In WPA2/WPA3-Enterprise the beginning of every login is visible to anyone in range: the client's outer identity, the
 EAP methods negotiated, and — up to TLS 1.2 — the RADIUS server's certificate. Those reveal the weaknesses that make
 enterprise Wi-Fi attackable:
